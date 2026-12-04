@@ -1311,7 +1311,7 @@ function renderHeute(){
    h+=`<section class="nx"><p class="nx-k">Als Nächstes</p><div class="nx-row"><span class="nx-t">${e.t||"--:--"}</span>${tomorrow?'<span class="pill soft">morgen</span>':""}<h2 class="nx-h">${esc(e.a)}${e.pre?' <span class="pill warn">vorläufig</span>':""}</h2></div>`;
    if(g)h+=`<div class="nx-go${g.hot?" hot":""}"><b>${esc(g.b)}</b>${g.s?`<span>${esc(g.s)}</span>`:""}</div>`;
    const btn=[];
-   if(a){btn.push(`<button class="btn" data-a="amap" data-nav="1" data-id="${a.id}">${IC.nav()} Route</button>`);btn.push(`<button class="btn ghost" data-a="driver" data-id="${a.id}">Fahrer zeigen</button>`);btn.push(`<button class="btn quiet" data-a="copy" data-t="${esc(a.cnn)}">${IC.copy()} DiDi-Name</button>`);if(INFO[a.id])btn.push(`<button class="btn quiet" data-a="info" data-id="${a.id}">${IC.info(18)} Info</button>`)}
+   if(a){btn.push(`<button class="btn" data-a="driver" data-id="${a.id}">Fahrer zeigen</button>`);btn.push(`<button class="btn ghost" data-a="amap" data-nav="1" data-id="${a.id}">${IC.nav()} Route</button>`);btn.push(`<button class="btn quiet" data-a="copy" data-t="${esc(a.cnn)}">${IC.copy()} DiDi-Name</button>`);if(INFO[a.id])btn.push(`<button class="btn quiet" data-a="info" data-id="${a.id}">${IC.info(18)} Info</button>`)}
    if(x.w){const w=wGet(x.w);if(w&&w.type!=="hotel")btn.push(`<button class="btn ${a?"quiet":"ghost"}" data-a="walShow" data-id="${w.id}">${IC.ticket()} ${w.type==="other"?"Reservierung":"Ticket"}</button>`)}
    if(btn.length)h+=`<div class="act">${btn.join("")}</div>`;
    if(cur)h+=`<p class="nx-cur">Gerade: ${esc(cur.t)} ${esc(cur.a)}</p>`;
@@ -1983,6 +1983,10 @@ if("serviceWorker" in navigator&&window.isSecureContext&&/^https?:$/.test(locati
 
 <script>
 if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+</script>
+<script>
+/* Demo: Beispiel-Ausgaben, einmalig */
+try{if(!store.get("expSeed",false)&&G.exp().length===0){var X=[["2026-12-20",120,"go","DiDi vom Flughafen"],["2026-12-20",68,"eat","Jianbing und Jiaozi"],["2026-12-20",30,"see","Beihai-Park"],["2026-12-24",96,"eat","Picknick für den Zug"],["2026-12-24",300,"see","UCCA Ausstellung"],["2026-12-26",360,"see","Terrakotta-Armee, 3 Tickets"],["2026-12-26",24,"eat","Wasser und Snacks"],["2026-12-31",54,"eat","Chongqing Xiaomian"],["2026-12-31",46,"go","Taxi zum Conrad"]];store.set("exp",X.map(function(x,i){return{id:"ed"+i,ts:Date.now(),d:x[0],amt:x[1],cur:"CNY",cat:x[2],note:x[3]}}));store.set("expSeed",true);refresh()}}catch(e){}
 </script>
 <style>
 /* ===== Demo: Desktop-App, Startanimation, Tour ===== */
