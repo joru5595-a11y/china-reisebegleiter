@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Tagesplan, Buchungen und Taxi-Adressen in einer App. Funktioniert ohne Internet und ohne VPN."><meta property="og:type" content="website"><meta property="og:site_name" content="Reisebegleiter China"><meta property="og:title" content="Reisebegleiter China · Demo"><meta property="og:description" content="Tagesplan, Buchungen und Taxi-Adressen in einer App. Funktioniert ohne Internet und ohne VPN."><meta property="og:url" content="https://joru5595-a11y.github.io/china-reisebegleiter/"><meta property="og:image" content="https://joru5595-a11y.github.io/china-reisebegleiter/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="de_DE"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#F6F4F1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0C0B0B" media="(prefers-color-scheme: dark)"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;if(q.get("embed")==="1")h.classList.add("emb");else if(window.top===window.self&&innerWidth>=900&&matchMedia("(pointer:fine)").matches)h.classList.add("sc")})()</script>
+<!doctype html><html lang="de"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Tagesplan, Buchungen und Taxi-Adressen in einer App. Funktioniert ohne Internet und ohne VPN."><meta property="og:type" content="website"><meta property="og:site_name" content="Reisebegleiter China"><meta property="og:title" content="Reisebegleiter China · Demo"><meta property="og:description" content="Tagesplan, Buchungen und Taxi-Adressen in einer App. Funktioniert ohne Internet und ohne VPN."><meta property="og:url" content="https://joru5595-a11y.github.io/china-reisebegleiter/"><meta property="og:image" content="https://joru5595-a11y.github.io/china-reisebegleiter/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="de_DE"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#F6F4F1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0C0B0B" media="(prefers-color-scheme: dark)"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;if(q.get("embed")==="1")h.classList.add("emb");else if(window.top===window.self&&innerWidth>=900&&matchMedia("(pointer:fine)").matches){h.classList.add("desk");if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&q.get("tour")!=="0")h.classList.add("tour")}})()</script>
 <title>Reisebegleiter China · Demo</title>
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1985,38 +1985,76 @@ if("serviceWorker" in navigator&&window.isSecureContext&&/^https?:$/.test(locati
 if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
 </script>
 <style>
-/* ===== Demo: Präsentation am Computer, Begrüßung, Öffnungsanimation ===== */
+/* ===== Demo: Desktop-App, Startanimation, Tour ===== */
 html.emb,html.emb body{scrollbar-width:none}
 html.emb ::-webkit-scrollbar{display:none}
-html.sc,html.sc body{height:100%;overflow:hidden;background:#EFEBE5}
-html.sc body>*:not(#sc):not(#intro):not(script):not(style){display:none!important}
 
-#sc{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,560px) auto;justify-content:center;align-items:center;gap:clamp(40px,8vw,160px);padding:0 clamp(40px,6vw,96px);background:#EFEBE5 url(landscape.jpg) 62% 60%/cover no-repeat;color:#1D1B19;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-#sc::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(246,244,241,.9) 0%,rgba(246,244,241,.72) 34%,rgba(246,244,241,0) 62%);pointer-events:none}
-#sc ::selection{background:#F6E3DE;color:#1D1B19}
-.sc-l{position:relative;max-width:560px;display:flex;flex-direction:column;gap:28px}
+/* Desktop-App */
+@media (min-width:900px){
+html.desk body{background:var(--bg)}
+html.desk .tabbar{top:0;bottom:0;left:0;right:auto;width:256px;padding:26px 14px 18px;border-top:0;border-right:.5px solid var(--ring);background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;display:flex;flex-direction:column;gap:24px;overflow-y:auto;box-shadow:none}
+html.desk .tabbar-in{display:flex!important;flex-direction:column;gap:2px;max-width:none;margin:0}
+html.desk .tab{flex-direction:row;justify-content:flex-start;gap:12px;padding:9px 12px;border-radius:10px;font-size:15px;font-weight:500;color:var(--text2);width:100%;cursor:pointer}
+html.desk .tab svg{width:20px;height:20px;flex:none}
+html.desk .tab:hover{background:var(--surface2);color:var(--text)}
+html.desk .tab[aria-selected="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+html.desk .tab:active{transform:none}
+html.desk #app{max-width:none;margin:0 0 0 256px;padding:8px clamp(32px,4vw,72px) 72px}
+html.desk .view{max-width:1080px;margin-inline:auto}
+html.desk #v-plan,html.desk #v-addr,html.desk #v-mehr{max-width:820px}
+html.desk #v-wallet .stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+html.desk .dk-cols{display:flex;flex-direction:column;gap:14px}
+html.desk .act{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}html.desk .act .btn{white-space:nowrap}
+html.desk .dk-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+html.desk .sheet{align-items:center}
+html.desk .toast{bottom:32px;left:calc(50% + 128px)}
+.dk-brand{display:flex;align-items:center;gap:11px;padding:0 10px;font-weight:600;font-size:16px;letter-spacing:-.01em;line-height:1.2}
+.dk-brand img{width:36px;height:36px;border-radius:9px;flex:none}
+.dk-brand small{display:block;font-weight:500;font-size:12.5px;color:var(--text2);letter-spacing:0}
+.dk-mom{margin-top:auto;display:flex;flex-direction:column;gap:2px}
+.dk-mom h3{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text2);margin:0 0 6px 12px}
+.dk-mom button{appearance:none;border:0;background:none;font:inherit;text-align:left;padding:7px 12px;border-radius:10px;display:flex;flex-direction:column;gap:1px;color:var(--text);cursor:pointer}
+.dk-mom button small{font:600 12px var(--num);color:var(--text3);font-variant-numeric:tabular-nums}
+.dk-mom button b{font-size:14px;font-weight:500}
+.dk-mom button:hover{background:var(--surface2)}
+.dk-mom button[aria-pressed="true"]{background:var(--surface2)}
+.dk-mom button[aria-pressed="true"] small{color:var(--accent)}
+.dk-mom button[aria-pressed="true"] b{font-weight:600}
+.dk-qr{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:var(--bg);font-size:12.5px;line-height:1.4;color:var(--text2)}
+.dk-qr img{width:64px;height:64px;background:#fff;padding:5px;border-radius:8px;flex:none}
+.dk-qr b{display:block;color:var(--text);font-size:13.5px;margin-bottom:1px}
+@media (min-width:1180px){html.desk .dk-cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}}
+.dk-in{animation:dkIn .8s cubic-bezier(.22,1,.36,1) both}
+@keyframes dkIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+
+/* Tour (liegt über der Desktop-App) */
+html.tour,html.tour body{overflow:hidden}
+#sc{position:fixed;inset:0;z-index:80;display:grid;grid-template-columns:minmax(0,540px) auto;justify-content:center;align-items:center;gap:clamp(40px,8vw,150px);padding:0 clamp(40px,6vw,96px);background:#EFEBE5 url(landscape.jpg) 62% 60%/cover no-repeat;color:#1D1B19;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+#sc::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(246,244,241,.92) 0%,rgba(246,244,241,.74) 36%,rgba(246,244,241,0) 64%);pointer-events:none}
+#sc.out{opacity:0;transform:scale(1.03);pointer-events:none}
+.sc-l{position:relative;display:flex;flex-direction:column;gap:28px}
 .sc-brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;letter-spacing:-.01em}
 .sc-brand img{width:40px;height:40px;border-radius:10px;display:block}
 .sc-brand span{color:#635C55;font-weight:500}
-.sc-l h1{font:700 clamp(40px,4.2vw,60px)/1.02 "SF Pro Display",-apple-system,"Inter Display","Inter",system-ui,sans-serif;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.sc-l h1{font:700 clamp(38px,4vw,58px)/1.03 "SF Pro Display",-apple-system,"Inter Display","Inter",system-ui,sans-serif;letter-spacing:-.03em;margin:0}
 .sc-l h1 em{font-style:normal;color:#B5361F;display:block}
-.sc-lead{font-size:clamp(17px,1.35vw,19px);line-height:1.5;color:#4A443E;margin:-8px 0 0;text-wrap:pretty}
-.sc-mom h2{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#635C55;margin:0 0 10px}
-.sc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;border-left:1.5px solid rgba(29,27,25,.12)}
-.sc-list button{appearance:none;border:0;background:none;font:inherit;color:#4A443E;text-align:left;display:flex;align-items:baseline;gap:14px;width:100%;padding:8px 14px;margin-left:-1.5px;border-left:1.5px solid transparent;cursor:pointer;border-radius:0 10px 10px 0;transition:background .2s,color .2s,border-color .2s}
-.sc-list button small{font:600 13px/1 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#736C65;width:104px;flex:none}
-.sc-list button b{font-weight:500;font-size:16px}
-.sc-list button:hover{background:rgba(255,255,255,.55);color:#1D1B19}
-.sc-list button[aria-pressed="true"]{border-left-color:#B5361F;color:#1D1B19;background:rgba(255,255,255,.7)}
-.sc-list button[aria-pressed="true"] small{color:#B5361F}
-.sc-list button[aria-pressed="true"] b{font-weight:600}
-.sc-list button:focus-visible{outline:2px solid #B5361F;outline-offset:2px}
-.sc-foot{display:flex;align-items:center;gap:18px}
-.sc-qr{width:84px;height:84px;padding:8px;background:#fff;border-radius:14px;box-shadow:0 1px 2px rgba(29,27,25,.06),0 4px 14px rgba(29,27,25,.06);flex:none}
-.sc-qr img{width:100%;height:100%;display:block}
-.sc-foot p{margin:0;font-size:14px;line-height:1.45;color:#635C55}
-.sc-foot p b{display:block;color:#1D1B19;font-size:15px;font-weight:600;margin-bottom:2px}
-
+.sc-lead{font-size:clamp(17px,1.3vw,19px);line-height:1.5;color:#4A443E;margin:-8px 0 0;text-wrap:pretty}
+.sc-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.sc-steps li{display:grid;grid-template-columns:3px 1fr;gap:14px;align-items:stretch;color:#8A837C;transition:color .3s}
+.sc-steps li i{background:rgba(29,27,25,.12);border-radius:2px;position:relative;overflow:hidden}
+.sc-steps li i::after{content:"";position:absolute;inset:0;background:#B5361F;transform:scaleY(0);transform-origin:top}
+.sc-steps li.on{color:#1D1B19}
+.sc-steps li.on i::after{animation:stepFill var(--dur,2.6s) linear forwards}
+.sc-steps li.done i::after{transform:none}
+.sc-steps b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.sc-steps span{display:block;font-size:14.5px;line-height:1.4;margin-top:1px}
+@keyframes stepFill{to{transform:none}}
+.sc-act{display:flex;align-items:center;gap:16px}
+.sc-skip{appearance:none;border:0;border-radius:999px;background:#1D1B19;color:#fff;font:600 15px -apple-system,"Inter",system-ui,sans-serif;padding:12px 20px;cursor:pointer;transition:transform .15s,background .15s}
+.sc-skip:hover{background:#B5361F}
+.sc-skip:focus-visible{outline:2px solid #B5361F;outline-offset:3px}
+.sc-act small{font-size:13px;color:#635C55}
 .sc-r{position:relative;display:grid;place-items:center}
 .ph{width:414px;height:868px;border-radius:64px;background:#1A1918;padding:12px;box-shadow:0 0 0 1.5px #3A3836 inset,0 30px 60px -20px rgba(40,30,20,.35),0 12px 24px -12px rgba(40,30,20,.25);transform-origin:center;position:relative}
 .ph-s{width:390px;height:844px;border-radius:52px;overflow:hidden;background:#F6F4F1;display:flex;flex-direction:column;position:relative}
@@ -2024,11 +2062,13 @@ html.sc body>*:not(#sc):not(#intro):not(script):not(style){display:none!importan
 .ph-bar::after{content:"";position:absolute;left:50%;top:11px;width:122px;height:35px;border-radius:20px;background:#0A0A0A;transform:translateX(-50%)}
 .ph-ic{display:flex;gap:6px;align-items:center}
 .ph-ic svg{display:block}
-.ph iframe{border:0;width:390px;flex:1;display:block;background:#F6F4F1;transition:opacity .25s}
+.ph iframe{border:0;width:390px;flex:1;display:block;background:#F6F4F1;pointer-events:none}
 .ph.dark .ph-s,.ph.dark .ph-bar,.ph.dark iframe{background:#0C0B0B;color:#F4F1ED}
-.ph.load iframe{opacity:0}
+.tapdot{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(29,27,25,.22);pointer-events:none;animation:tap .55s cubic-bezier(.22,1,.36,1) forwards;z-index:3}
+.ph.dark .tapdot{background:rgba(255,255,255,.3)}
+@keyframes tap{0%{transform:scale(.4);opacity:0}35%{transform:scale(1);opacity:1}100%{transform:scale(1.25);opacity:0}}
 
-/* Öffnungsanimation */
+/* Startanimation */
 #intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(246,244,241,.9);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);transition:background 1s cubic-bezier(.22,1,.36,1),backdrop-filter 1s cubic-bezier(.22,1,.36,1),-webkit-backdrop-filter 1s cubic-bezier(.22,1,.36,1),opacity .5s ease .5s;cursor:pointer}
 #intro .in-b{display:flex;flex-direction:column;align-items:center;gap:18px;animation:inUp .7s cubic-bezier(.22,1,.36,1) both}
 #intro img{width:88px;height:88px;border-radius:21px;box-shadow:0 10px 30px -10px rgba(120,30,15,.45)}
@@ -2036,11 +2076,12 @@ html.sc body>*:not(#sc):not(#intro):not(script):not(style){display:none!importan
 #intro.out{background:rgba(246,244,241,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);opacity:0}
 #intro.out .in-b{transition:opacity .35s,transform .5s cubic-bezier(.22,1,.36,1);opacity:0;transform:translateY(-10px)}
 @keyframes inUp{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
-html.sc.pre .sc-l>*{opacity:0;transform:translateY(16px)}
-html.sc.pre .sc-r{opacity:0;transform:translateY(36px)}
-html.sc .sc-l>*,html.sc .sc-r{transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
-html.sc .sc-l>*:nth-child(2){transition-delay:.06s}html.sc .sc-l>*:nth-child(3){transition-delay:.12s}html.sc .sc-l>*:nth-child(4){transition-delay:.18s}html.sc .sc-l>*:nth-child(5){transition-delay:.24s}
-html.sc .sc-r{transition-delay:.1s}
+html.pre .sc-l>*{opacity:0;transform:translateY(16px)}
+html.pre .sc-r{opacity:0;transform:translateY(36px)}
+.sc-l>*,.sc-r{transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.sc-l>*:nth-child(2){transition-delay:.06s}.sc-l>*:nth-child(3){transition-delay:.12s}.sc-l>*:nth-child(4){transition-delay:.18s}.sc-l>*:nth-child(5){transition-delay:.24s}
+.sc-r{transition-delay:.1s}
+@media (max-width:1100px){#sc{grid-template-columns:minmax(0,440px) auto}.sc-l h1{font-size:38px}}
 
 /* Begrüßung am Handy */
 #welc{position:fixed;inset:0;z-index:90;background:#F6F4F1;display:flex;flex-direction:column;color:#1D1B19}
@@ -2064,46 +2105,105 @@ html.sc .sc-r{transition-delay:.1s}
 :root[data-theme="dark"] .count.pic::before{background:linear-gradient(100deg,rgba(27,26,25,.94) 0%,rgba(27,26,25,.8) 55%,rgba(27,26,25,.6) 100%)}
 :root[data-theme="dark"] .count.pic p{color:var(--text2)}
 
-@media (prefers-reduced-motion:reduce){#intro{display:none}html.sc.pre .sc-l>*,html.sc.pre .sc-r{opacity:1;transform:none}#welc .w-img,#welc .w-b{animation:none}}
-@media (max-width:1080px){.sc-list button small{width:100px;font-size:12px;white-space:nowrap}.sc-list button{gap:10px}#sc{grid-template-columns:minmax(0,460px) auto}.sc-l h1{font-size:38px}}
+@media (prefers-reduced-motion:reduce){#welc .w-img,#welc .w-b,.dk-in{animation:none}}
 </style>
 <script>
 (function(){
-var H=document.documentElement,Q=new URLSearchParams(location.search);
+var H=document.documentElement;
 var MOM=[["2026-12-12","19:00","12. Dez.","Vorfreude vor der Abreise"],["2026-12-20","05:30","20. Dez., 05:30","Landung in Peking"],["2026-12-24","17:40","24. Dez., 17:40","Nachtzug nach Xi'an"],["2026-12-26","12:20","26. Dez., 12:20","Terrakotta-Armee"],["2026-12-31","22:30","31. Dez., 22:30","Silvester in Chongqing"]];
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-function sstore(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}}
-var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function el(h){var d=document.createElement("div");d.innerHTML=h;return d.firstElementChild}
 
-if(H.classList.contains("sc")){
- var d0=Q.get("d"),t0=Q.get("t"),sel=3;
- MOM.forEach(function(m,i){if(m[0]===d0)sel=i});
- var cur=[d0&&t0?d0:MOM[sel][0],d0&&t0?t0:MOM[sel][1]];
- var dark=matchMedia("(prefers-color-scheme: dark)").matches;
- var sc=document.createElement("div");sc.id="sc";
- sc.innerHTML='<div class="sc-l">'+
+if(H.classList.contains("desk")){
+ /* --- Desktop-App: Seitenleiste, Momente, QR, zwei Spalten auf "Jetzt" --- */
+ if(!QS.get("d")){QS.set("d","2026-12-26");QS.set("t","12:20")}
+ var nav=document.querySelector(".tabbar");
+ nav.insertBefore(el('<div class="dk-brand"><img src="icon.svg" alt=""><div>Reisebegleiter China<small>Beispielreise</small></div></div>'),nav.firstChild);
+ var mom=el('<div class="dk-mom"><h3>Moment der Reise</h3>'+MOM.map(function(m,i){return '<button type="button" data-m="'+i+'"><small>'+m[2]+'</small><b>'+m[3]+'</b></button>'}).join("")+'</div>');
+ nav.appendChild(mom);
+ nav.appendChild(el('<div class="dk-qr"><img src="qr.svg" alt="QR-Code zur Demo"><div><b>Auf dem Handy</b>Mit der Kamera scannen. Namen und Nummern sind erfunden.</div></div>'));
+ function markMom(){mom.querySelectorAll("button").forEach(function(b){var m=MOM[+b.dataset.m];b.setAttribute("aria-pressed",String(m[0]===QS.get("d")&&m[1]===QS.get("t")))})}
+ markMom();
+ mom.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var m=MOM[+b.dataset.m];QS.set("d",m[0]);QS.set("t",m[1]);try{history.replaceState(null,"","?d="+m[0]+"&t="+m[1])}catch(_){}markMom();show(S.tab==="mehr"?"heute":S.tab)});
+ function cols(){
+  var v=document.getElementById("v-heute"),hs=[].slice.call(v.querySelectorAll(":scope > .sec-h"));
+  if(hs.length<2||v.querySelector(".dk-cols"))return;
+  var first=v.querySelector(":scope > .nx, :scope > .count");if(!first)return;
+  var w=el('<div class="dk-cols"><div class="dk-col"></div><div class="dk-col"></div></div>'),a=w.children[0],b=w.children[1];
+  v.insertBefore(w,first);
+  var n=w.nextSibling,inB=false;
+  while(n){var nx=n.nextSibling;if(n===hs[1])inB=true;(inB?b:a).appendChild(n);n=nx}
+ }
+ var rh=R.heute;R.heute=function(){rh.apply(this,arguments);cols()};
+ if(S.tab==="heute")cols();
+}
+
+if(H.classList.contains("tour")){
+ /* --- Startanimation und Tour im Handy, danach Desktop-App --- */
+ var dark=matchMedia("(prefers-color-scheme: dark)").matches,d0=QS.get("d"),t0=QS.get("t");
+ var STEPS=[["heute","Was als Nächstes ansteht","Uhrzeit, Abfahrt, Route und Hotel auf einen Blick.",2700],["plan","Der ganze Tag","Programm mit Zeiten, Wegen und Tipps.",2600],["wallet","Alle Buchungen","Flüge, Züge, Hotels und Tickets griffbereit.",2500],["addr","Adressen für den Taxifahrer","Jedes Ziel groß in chinesischen Schriftzeichen.",2800]];
+ var sc=el('<div id="sc"><div class="sc-l">'+
   '<div class="sc-brand"><img src="icon.svg" alt=""><div>Reisebegleiter China <span>· Demo</span></div></div>'+
   '<h1>China, Tag für Tag.<em>Auch ohne Internet.</em></h1>'+
   '<p class="sc-lead">Tagesablauf, Buchungen und jede Adresse in chinesischen Schriftzeichen für den Taxifahrer. Nach dem ersten Öffnen läuft die App ohne Netz und ohne VPN, mit Ihrem Namen und Logo.</p>'+
-  '<div class="sc-mom"><h2>Durch die Beispielreise springen</h2><ul class="sc-list">'+MOM.map(function(m,i){return '<li><button type="button" data-i="'+i+'" aria-pressed="'+(i===sel)+'"><small>'+m[2]+'</small><b>'+m[3]+'</b></button></li>'}).join("")+'</ul></div>'+
-  '<div class="sc-foot"><div class="sc-qr"><img src="qr.svg" alt="QR-Code zur Demo"></div><p><b>Auf dem Handy ansehen</b>Code mit der Kamera scannen. So erleben es Ihre Kunden unterwegs. Namen und Buchungsnummern sind erfunden.</p></div>'+
- '</div><div class="sc-r"><div class="ph'+(dark?" dark":"")+'" id="ph"><div class="ph-s"><div class="ph-bar"><span id="phT"></span><span class="ph-ic"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".4"/></svg></span></div><iframe id="phF" title="Reisebegleiter, Beispielreise" loading="eager"></iframe></div></div></div>';
+  '<ol class="sc-steps">'+STEPS.map(function(s){return '<li style="--dur:'+(s[3]/1000)+'s"><i></i><div><b>'+s[1]+'</b><span>'+s[2]+'</span></div></li>'}).join("")+'</ol>'+
+  '<div class="sc-act"><button type="button" class="sc-skip">Direkt zur App</button><small>Gleich geht es von selbst weiter.</small></div>'+
+ '</div><div class="sc-r"><div class="ph'+(dark?" dark":"")+'" id="ph"><div class="ph-s" id="phs"><div class="ph-bar"><span>'+(t0||"12:20")+'</span><span class="ph-ic"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".4"/></svg></span></div><iframe id="phF" title="Rundgang durch die App" tabindex="-1" aria-hidden="true"></iframe></div></div></div></div>');
  document.body.appendChild(sc);
- var ph=document.getElementById("ph"),f=document.getElementById("phF"),pt=document.getElementById("phT");
- function go(d,t){ph.classList.add("load");pt.textContent=t;f.src="index.html?embed=1&d="+d+"&t="+encodeURIComponent(t)}
- f.addEventListener("load",function(){ph.classList.remove("load")});
- go(cur[0],cur[1]);
- sc.querySelector(".sc-list").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var m=MOM[+b.dataset.i];sc.querySelectorAll(".sc-list button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});go(m[0],m[1])});
+ var ph=document.getElementById("ph"),phs=document.getElementById("phs"),f=document.getElementById("phF");
+ f.src="index.html?embed=1&d="+(d0||"2026-12-26")+"&t="+encodeURIComponent(t0||"12:20");
  function fit(){var s=Math.min(1,(innerHeight-56)/868),w=Math.round(414*s),h=Math.round(868*s);ph.style.transform="scale("+s+")";ph.parentNode.style.width=w+"px";ph.parentNode.style.height=h+"px";ph.style.margin=((h-868)/2)+"px "+((w-414)/2)+"px"}
  fit();addEventListener("resize",fit);
- if(!reduce&&!sstore("demo26:intro")){
-  sstore("demo26:intro","1");H.classList.add("pre");
-  var it=document.createElement("div");it.id="intro";it.innerHTML='<div class="in-b"><img src="icon.svg" alt=""><b>Reisebegleiter China</b></div>';
-  document.body.appendChild(it);
-  var done=false;function end(){if(done)return;done=true;it.classList.add("out");setTimeout(function(){H.classList.remove("pre")},250);setTimeout(function(){it.remove()},1100)}
-  it.addEventListener("click",end);setTimeout(end,1500);
+
+ var stop=false,timers=[];
+ function later(fn,ms){timers.push(setTimeout(function(){if(!stop)fn()},ms))}
+ function finish(){
+  if(stop)return;stop=true;timers.forEach(clearTimeout);
+  var it=document.getElementById("intro");if(it)it.remove();
+  H.classList.remove("pre");
+  document.getElementById("app").classList.add("dk-in");
+  sc.classList.add("out");
+  setTimeout(function(){sc.remove();H.classList.remove("tour")},750);
+  removeEventListener("keydown",onKey);
  }
-}else if(!H.classList.contains("emb")&&!store("demo26:welcome")){
+ function onKey(e){if(e.key==="Escape"||e.key==="Enter")finish()}
+ addEventListener("keydown",onKey);
+ sc.querySelector(".sc-skip").addEventListener("click",finish);
+
+ function W(){return f.contentWindow}
+ function tapOn(q){try{var t=W().document.querySelector(q);if(!t)return null;var r=t.getBoundingClientRect(),d=document.createElement("i");d.className="tapdot";d.style.left=(r.left+r.width/2)+"px";d.style.top=(50+r.top+r.height/2)+"px";phs.appendChild(d);setTimeout(function(){d.remove()},700);return t}catch(e){return null}}
+ function scrollTo(y){try{W().scrollTo({top:y,behavior:"smooth"})}catch(e){}}
+ var lis=sc.querySelectorAll(".sc-steps li");
+ function step(i){lis.forEach(function(l,j){l.classList.toggle("on",j===i);l.classList.toggle("done",j<i)})}
+
+ function tour(){
+  var t=0;
+  STEPS.forEach(function(s,i){
+   var at=t;
+   later(function(){
+    step(i);
+    if(i>0){tapOn('.tab[data-tab="'+s[0]+'"]');later(function(){try{W().show(s[0])}catch(e){}},260)}
+   },at);
+   if(s[0]==="heute")later(function(){scrollTo(300)},at+1300);
+   if(s[0]==="plan")later(function(){scrollTo(420)},at+1300);
+   if(s[0]==="wallet")later(function(){scrollTo(240)},at+1200);
+   if(s[0]==="addr")later(function(){var b=tapOn('#v-addr [data-a="driver"]');if(b)later(function(){b.click()},220)},at+1100);
+   t+=s[3];
+  });
+  later(function(){lis.forEach(function(l){l.classList.remove("on");l.classList.add("done")});finish()},t+300);
+ }
+
+ H.classList.add("pre");
+ var it=el('<div id="intro"><div class="in-b"><img src="icon.svg" alt=""><b>Reisebegleiter China</b></div></div>');
+ document.body.appendChild(it);
+ var started=false,loaded=false,introDone=false;
+ function maybeStart(){if(!started&&loaded&&introDone&&!stop){started=true;later(tour,500)}}
+ f.addEventListener("load",function(){loaded=true;maybeStart()});
+ function endIntro(){if(introDone)return;introDone=true;it.classList.add("out");setTimeout(function(){H.classList.remove("pre")},250);setTimeout(function(){it.remove()},1100);maybeStart()}
+ it.addEventListener("click",endIntro);setTimeout(endIntro,1500);
+ setTimeout(function(){if(!started&&!stop){loaded=true;maybeStart()}},4000);
+}
+if(!H.classList.contains("emb")&&!H.classList.contains("desk")&&!store("demo26:welcome")){
  var w=document.createElement("div");w.id="welc";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");w.setAttribute("aria-labelledby","welcH");
  w.innerHTML='<div class="w-img"></div><div class="w-b"><img src="icon.svg" alt=""><h1 id="welcH">Reisebegleiter China</h1><p>So sehen Ihre Kunden ihre China-Reise auf dem Handy: Tagesablauf, Buchungen und Adressen für den Taxifahrer, auch ohne Internet.</p><button type="button">Beispielreise ansehen</button><small>Namen und Buchungsnummern sind erfunden.</small></div>';
  document.body.appendChild(w);
