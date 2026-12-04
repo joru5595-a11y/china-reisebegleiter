@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="de"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Reisebegleiter China · Demo</title>
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -115,7 +115,7 @@ button.row:active,.row.tap:active{background:var(--surface2)}
 .chip i{width:6px;height:6px;border-radius:50%;background:var(--ink);margin-top:3px}
 .chip.today b{color:var(--accent)}
 .chip[aria-current="true"]{background:var(--accent);color:var(--on-accent)}
-.chip[aria-current="true"] small{color:var(--on-accent);opacity:.8}
+.chip[aria-current="true"] small{color:var(--on-accent);opacity:.92}
 .chip[aria-current="true"] b{color:var(--on-accent)}
 .chip[aria-current="true"] i{background:var(--on-accent)}
 
@@ -263,6 +263,8 @@ details.more .inner{display:flex;flex-direction:column;gap:14px;padding-top:14px
 .nx-cur{font-size:14px;color:var(--text2)}
 .act{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
 .act .btn{min-height:48px;padding:10px 12px;font-size:15px}
+@media (max-width:520px){.act{grid-template-columns:1fr 1fr}.act .btn:first-child:nth-last-child(odd){grid-column:1/-1}}
+.wc-when b .bis{font:500 17px var(--ui);font-style:normal;color:var(--text2);margin:0 6px;letter-spacing:0}
 .warnrow{color:var(--warn)}.okrow{color:var(--ok)}
 .st-i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;font:700 14px var(--ui)}
 .st-i.ok{background:var(--ok-soft);color:var(--ok)}.st-i.warn{background:var(--warn-soft);color:var(--warn)}
@@ -393,19 +395,19 @@ details.more .inner{display:flex;flex-direction:column;gap:14px;padding-top:14px
   border:.5px solid var(--ring);
 }
 .nx{
-  box-shadow:var(--sh-lg);
-  background:linear-gradient(160deg,var(--surface) 0%,var(--surface) 65%,var(--accent-soft) 150%);
+  box-shadow:var(--sh);
+  background:var(--surface);
 }
 .count{
-  box-shadow:var(--sh-lg);
-  background:linear-gradient(155deg,var(--surface) 0%,var(--surface) 60%,var(--accent-soft) 145%);
+  box-shadow:var(--sh);
+  background:var(--surface);
 }
 
 /* Richer city hero cards */
 .hero{
-  box-shadow:var(--sh-lg);
+  box-shadow:none;
   border:.5px solid var(--ring);
-  background:linear-gradient(135deg,var(--tint) 0%,color-mix(in srgb,var(--tint) 76%,var(--surface)) 100%);
+  background:var(--tint);
   padding:22px 20px 24px;
 }
 .hero-cn{
@@ -459,7 +461,7 @@ details.more .inner{display:flex;flex-direction:column;gap:14px;padding-top:14px
 
 /* Meeting Point Banner */
 .meet{
-  background:linear-gradient(135deg,var(--accent-soft) 0%,var(--surface) 100%);
+  background:var(--accent-soft);
   border:1px solid color-mix(in srgb,var(--accent) 26%,transparent);
   border-radius:16px;
   padding:12px 14px;
@@ -487,12 +489,12 @@ details.more .inner{display:flex;flex-direction:column;gap:14px;padding-top:14px
 }
 .code-tap:active{background:var(--accent-soft);color:var(--accent)}
 .code-tap svg{color:var(--accent);flex:none}
+.code-tap{text-align:left}.code-tap,.tel,.cj-b{position:relative}.code-tap::after,.tel::after,.cj-b::after{content:"";position:absolute;inset:-6px -2px}
 
 /* Tabbar polish */
-.tabbar{border-top:.5px solid var(--ring);box-shadow:0 -4px 20px rgba(0,0,0,.04)}
+.tabbar{border-top:.5px solid var(--ring)}
 .tab{transition:color .15s,transform .15s}
 .tab:active{transform:scale(.92)}
-.tab[aria-selected="true"] svg{filter:drop-shadow(0 2px 6px color-mix(in srgb,var(--accent) 32%,transparent))}
 
 /* Route legs */
 .leg{border:.5px solid var(--ring);box-shadow:var(--sh);transition:transform .15s}
@@ -1370,7 +1372,7 @@ function renderPlan(){
 
 /* ================= WALLET ================= */
 function wWhen(w){
- if(w.type==="hotel")return `<b>${dm(w.d)}, ${dm(w.out||w.d)}</b><span>${diff(w.d,w.out||w.d)} Nächte</span>`;
+ if(w.type==="hotel")return `<b>${dm(w.d)}<i class="bis">bis</i>${dm(w.out||w.d)}</b><span>${diff(w.d,w.out||w.d)} Nächte</span>`;
  return `<b>${w.time?esc(w.time):"--:--"}</b><span>${fmtShort(w.d)}${w.end?" · an "+esc(w.end):""}</span>`;
 }
 function wCard(w,next,past){
