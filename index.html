@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Tagesplan, Buchungen und Taxi-Adressen in einer App. Funktioniert ohne Internet und ohne VPN."><meta property="og:type" content="website"><meta property="og:site_name" content="Reisebegleiter China"><meta property="og:title" content="Reisebegleiter China · Demo"><meta property="og:description" content="Tagesplan, Buchungen und Taxi-Adressen in einer App. Funktioniert ohne Internet und ohne VPN."><meta property="og:url" content="https://joru5595-a11y.github.io/china-reisebegleiter/"><meta property="og:image" content="https://joru5595-a11y.github.io/china-reisebegleiter/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="de_DE"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#F6F4F1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0C0B0B" media="(prefers-color-scheme: dark)"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;if(q.get("embed")==="1")h.classList.add("emb");else if(window.top===window.self&&innerWidth>=900&&matchMedia("(pointer:fine)").matches){h.classList.add("desk");if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&q.get("tour")!=="0")h.classList.add("tour")}})()</script>
+<!doctype html><html lang="de"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Tagesplan, Buchungen und Taxi-Adressen in einer App. Funktioniert ohne Internet und ohne VPN."><meta property="og:type" content="website"><meta property="og:site_name" content="Reisebegleiter China"><meta property="og:title" content="Reisebegleiter China · Demo"><meta property="og:description" content="Tagesplan, Buchungen und Taxi-Adressen in einer App. Funktioniert ohne Internet und ohne VPN."><meta property="og:url" content="https://joru5595-a11y.github.io/china-reisebegleiter/"><meta property="og:image" content="https://joru5595-a11y.github.io/china-reisebegleiter/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="de_DE"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#F6F4F1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0C0B0B" media="(prefers-color-scheme: dark)"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement,V={chinahansa:"China Hansa Travel",feelchina:"feel China",itsyourtrip:"It's Your Trip",asienspecial:"Asien Special Tours",asiaevent:"asia event",gotoasia:"go to asia",asiatik:"ASIATIK",donausino:"Donau-Sino",enjoyreisen:"enjoy reisen",dimsum:"Dimsum Reisen",reisefieber:"reisefieber",asiapacific:"asia-pacific reisen",geoplan:"Geoplan"},v=q.get("v");window.VS=V[v]?v:"";window.VN=V[v]||"";if(window.VN)document.title="Reisebegleiter China · Demo für "+window.VN;if(q.get("embed")==="1")h.classList.add("emb");else if(window.top===window.self&&innerWidth>=900&&matchMedia("(pointer:fine)").matches){h.classList.add("desk");if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&q.get("tour")!=="0")h.classList.add("tour")}})()</script>
 <title>Reisebegleiter China · Demo</title>
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1130,7 +1130,7 @@ const MON=["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sep.","Okt."
 const MONL=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
 const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const iso=t=>t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
-const QS=(()=>{try{return new URLSearchParams(location.search)}catch(e){return new URLSearchParams()}})();
+const QS=(()=>{try{return new URLSearchParams(location.search)}catch(e){return new URLSearchParams()}})();if(!QS.get("d")){QS.set("d","2026-12-26");QS.set("t","12:20")}
 const today=()=>QS.get("d")||iso(new Date());
 const nowHM=()=>{if(QS.get("t"))return QS.get("t");const t=new Date();return String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0")};
 const toMin=s=>{const m=/(\d{1,2}):(\d{2})/.exec(s||"");return m?+m[1]*60+ +m[2]:NaN};
@@ -1491,7 +1491,7 @@ function renderMehr(){
  const v=$("#v-mehr");
  if(S.sub){({sos:renderSos,food:renderFood,money:renderMoney,haggle:renderHaggle,prep:renderPrep,status:renderStatus,backup:renderBackup})[S.sub](v);return}
  const ss=statusSum(),warns=ss.openBook.length+ss.missTix.length+ss.pre.length,r=G.rate(),spent=G.exp().reduce((a,e)=>a+toEUR(e,r),0);
- v.innerHTML=`<header class="lt"><p class="eyebrow">Ihr Reiseveranstalter · Demo${netPill()}</p><h1>Mehr</h1></header>
+ v.innerHTML=`<header class="lt"><p class="eyebrow">${window.VN?esc(window.VN):"Ihr Reiseveranstalter"} · Demo${netPill()}</p><h1>Mehr</h1></header>
  <h2 class="sec-h">Unterwegs</h2><ul class="group">${menuRow("sos")}${menuRow("haggle",`<span class="pill soft">Markt</span>`)}${menuRow("money",spent?`<span class="val">${fmtEUR(spent)}</span>`:"")}${menuRow("food")}</ul>
  <h2 class="sec-h">Planung</h2><ul class="group">${menuRow("prep",ss.openTodo.length?`<span class="val">${ss.openTodo.length} offen</span>`:'<span class="pill ok">✓</span>')}${menuRow("status",warns?`<span class="pill warn">⚠ ${warns}</span>`:'<span class="pill ok">✓ bereit</span>')}</ul>
  <h2 class="sec-h">Darstellung</h2><ul class="group"><li class="theme-row"><div class="seg" role="group" aria-label="Darstellung">${[["auto","System"],["light","Hell"],["dark","Dunkel"]].map(([k,n])=>`<button data-a="theme" data-k="${k}" aria-pressed="${store.get("theme","auto")===k}">${n}</button>`).join("")}</div></li></ul>
@@ -2122,13 +2122,13 @@ if(H.classList.contains("desk")){
  /* --- Desktop-App: Seitenleiste, Momente, QR, zwei Spalten auf "Jetzt" --- */
  if(!QS.get("d")){QS.set("d","2026-12-26");QS.set("t","12:20")}
  var nav=document.querySelector(".tabbar");
- nav.insertBefore(el('<div class="dk-brand"><img src="icon.svg" alt=""><div>Reisebegleiter China<small>Beispielreise</small></div></div>'),nav.firstChild);
+ nav.insertBefore(el('<div class="dk-brand"><img src="icon.svg" alt=""><div>Reisebegleiter China<small>'+(window.VN?'Demo für '+esc(window.VN):'Beispielreise')+'</small></div></div>'),nav.firstChild);
  var mom=el('<div class="dk-mom"><h3>Moment der Reise</h3>'+MOM.map(function(m,i){return '<button type="button" data-m="'+i+'"><small>'+m[2]+'</small><b>'+m[3]+'</b></button>'}).join("")+'</div>');
  nav.appendChild(mom);
- nav.appendChild(el('<div class="dk-qr"><img src="qr.svg" alt="QR-Code zur Demo"><div><b>Auf dem Handy</b>Mit der Kamera scannen. Namen und Nummern sind erfunden.</div></div>'));
+ nav.appendChild(el('<div class="dk-qr"><img src="'+(window.VS?'qr-'+window.VS+'.svg':'qr.svg')+'" alt="QR-Code zur Demo"><div><b>Auf dem Handy</b>Mit der Kamera scannen. Namen und Nummern sind erfunden.</div></div>'));
  function markMom(){mom.querySelectorAll("button").forEach(function(b){var m=MOM[+b.dataset.m];b.setAttribute("aria-pressed",String(m[0]===QS.get("d")&&m[1]===QS.get("t")))})}
  markMom();
- mom.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var m=MOM[+b.dataset.m];QS.set("d",m[0]);QS.set("t",m[1]);try{history.replaceState(null,"","?d="+m[0]+"&t="+m[1])}catch(_){}markMom();show(S.tab==="mehr"?"heute":S.tab)});
+ mom.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var m=MOM[+b.dataset.m];QS.set("d",m[0]);QS.set("t",m[1]);try{history.replaceState(null,"","?"+(window.VS?"v="+window.VS+"&":"")+"d="+m[0]+"&t="+m[1])}catch(_){}markMom();show(S.tab==="mehr"?"heute":S.tab)});
  function cols(){
   var v=document.getElementById("v-heute"),hs=[].slice.call(v.querySelectorAll(":scope > .sec-h"));
   if(hs.length<2||v.querySelector(".dk-cols"))return;
@@ -2145,17 +2145,17 @@ if(H.classList.contains("desk")){
 if(H.classList.contains("tour")){
  /* --- Startanimation und Tour im Handy, danach Desktop-App --- */
  var dark=matchMedia("(prefers-color-scheme: dark)").matches,d0=QS.get("d"),t0=QS.get("t");
- var STEPS=[["heute","Was als Nächstes ansteht","Uhrzeit, Abfahrt, Route und Hotel auf einen Blick.",2700],["plan","Der ganze Tag","Programm mit Zeiten, Wegen und Tipps.",2600],["wallet","Alle Buchungen","Flüge, Züge, Hotels und Tickets griffbereit.",2500],["addr","Adressen für den Taxifahrer","Jedes Ziel groß in chinesischen Schriftzeichen.",2800]];
+ var STEPS=[["heute","Was als Nächstes ansteht","Uhrzeit, Abfahrt, Fahrer-Adresse und Hotel auf einen Blick.",2400],["plan","Der ganze Tag","Programm mit Zeiten, Wegen und Tipps.",2400],["wallet","Alle Buchungen","Flüge, Züge, Hotels und Tickets griffbereit.",2300]];
  var sc=el('<div id="sc"><div class="sc-l">'+
-  '<div class="sc-brand"><img src="icon.svg" alt=""><div>Reisebegleiter China <span>· Demo</span></div></div>'+
+  '<div class="sc-brand"><img src="icon.svg" alt=""><div>Reisebegleiter China <span>· '+(window.VN?'Demo für '+esc(window.VN):'Demo')+'</span></div></div>'+
   '<h1>China, Tag für Tag.<em>Auch ohne Internet.</em></h1>'+
-  '<p class="sc-lead">Tagesablauf, Buchungen und jede Adresse in chinesischen Schriftzeichen für den Taxifahrer. Nach dem ersten Öffnen läuft die App ohne Netz und ohne VPN, mit Ihrem Namen und Logo.</p>'+
+  '<p class="sc-lead">Tagesablauf, Buchungen und jede Adresse in chinesischen Schriftzeichen für den Taxifahrer. Nach dem ersten Öffnen läuft die App ohne Netz und ohne VPN, '+(window.VN?'mit dem Namen und Logo von '+esc(window.VN)+'.':'mit Ihrem Namen und Logo.')+'</p>'+
   '<ol class="sc-steps">'+STEPS.map(function(s){return '<li style="--dur:'+(s[3]/1000)+'s"><i></i><div><b>'+s[1]+'</b><span>'+s[2]+'</span></div></li>'}).join("")+'</ol>'+
   '<div class="sc-act"><button type="button" class="sc-skip">Direkt zur App</button><small>Gleich geht es von selbst weiter.</small></div>'+
  '</div><div class="sc-r"><div class="ph'+(dark?" dark":"")+'" id="ph"><div class="ph-s" id="phs"><div class="ph-bar"><span>'+(t0||"12:20")+'</span><span class="ph-ic"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".4"/></svg></span></div><iframe id="phF" title="Rundgang durch die App" tabindex="-1" aria-hidden="true"></iframe></div></div></div></div>');
  document.body.appendChild(sc);
  var ph=document.getElementById("ph"),phs=document.getElementById("phs"),f=document.getElementById("phF");
- f.src="index.html?embed=1&d="+(d0||"2026-12-26")+"&t="+encodeURIComponent(t0||"12:20");
+ f.src="index.html?embed=1"+(window.VS?"&v="+window.VS:"")+"&d="+(d0||"2026-12-26")+"&t="+encodeURIComponent(t0||"12:20");
  function fit(){var s=Math.min(1,(innerHeight-56)/868),w=Math.round(414*s),h=Math.round(868*s);ph.style.transform="scale("+s+")";ph.parentNode.style.width=w+"px";ph.parentNode.style.height=h+"px";ph.style.margin=((h-868)/2)+"px "+((w-414)/2)+"px"}
  fit();addEventListener("resize",fit);
 
@@ -2188,13 +2188,13 @@ if(H.classList.contains("tour")){
     step(i);
     if(i>0){tapOn('.tab[data-tab="'+s[0]+'"]');later(function(){try{W().show(s[0])}catch(e){}},260)}
    },at);
-   if(s[0]==="heute")later(function(){scrollTo(300)},at+1300);
-   if(s[0]==="plan")later(function(){scrollTo(420)},at+1300);
-   if(s[0]==="wallet")later(function(){scrollTo(240)},at+1200);
+   if(s[0]==="heute")later(function(){scrollTo(300)},at+1100);
+   if(s[0]==="plan")later(function(){scrollTo(420)},at+1100);
+   if(s[0]==="wallet")later(function(){scrollTo(240)},at+1000);
    if(s[0]==="addr")later(function(){var b=tapOn('#v-addr [data-a="driver"]');if(b)later(function(){b.click()},220)},at+1100);
    t+=s[3];
   });
-  later(function(){lis.forEach(function(l){l.classList.remove("on");l.classList.add("done")});finish()},t+300);
+  later(function(){lis.forEach(function(l){l.classList.remove("on");l.classList.add("done")});finish()},t+200);
  }
 
  H.classList.add("pre");
@@ -2209,7 +2209,7 @@ if(H.classList.contains("tour")){
 }
 if(!H.classList.contains("emb")&&!H.classList.contains("desk")&&!store("demo26:welcome")){
  var w=document.createElement("div");w.id="welc";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");w.setAttribute("aria-labelledby","welcH");
- w.innerHTML='<div class="w-img"></div><div class="w-b"><img src="icon.svg" alt=""><h1 id="welcH">Reisebegleiter China</h1><p>So sehen Ihre Kunden ihre China-Reise auf dem Handy: Tagesablauf, Buchungen und Adressen für den Taxifahrer, auch ohne Internet.</p><button type="button">Beispielreise ansehen</button><small>Namen und Buchungsnummern sind erfunden.</small></div>';
+ w.innerHTML='<div class="w-img"></div><div class="w-b"><img src="icon.svg" alt=""><h1 id="welcH">Reisebegleiter China</h1><p>'+(window.VN?'So sehen die Kunden von '+esc(window.VN)+' ihre':'So sehen Ihre Kunden ihre')+' China-Reise auf dem Handy: Tagesablauf, Buchungen und Adressen für den Taxifahrer, auch ohne Internet.</p><button type="button">Beispielreise ansehen</button><small>Namen und Buchungsnummern sind erfunden.</small></div>';
  document.body.appendChild(w);
  w.querySelector("button").addEventListener("click",function(){store("demo26:welcome","1");w.classList.add("out");setTimeout(function(){w.remove()},450)});
 }
