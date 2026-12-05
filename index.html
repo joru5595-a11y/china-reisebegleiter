@@ -489,7 +489,7 @@ details.more .inner{display:flex;flex-direction:column;gap:14px;padding-top:14px
 }
 .code-tap:active{background:var(--accent-soft);color:var(--accent)}
 .code-tap svg{color:var(--accent);flex:none}
-.code-tap{text-align:left}.code-tap,.tel,.cj-b{position:relative}.code-tap::after,.tel::after,.cj-b::after{content:"";position:absolute;inset:-6px -2px}
+.code-tap{text-align:left}.code-add{appearance:none;border:0;background:none;font:600 15px var(--ui);color:var(--accent);display:inline-flex;align-items:center;gap:6px;padding:0;cursor:pointer}.code-add svg{width:16px;height:16px}.code-tap,.tel,.cj-b{position:relative}.code-tap::after,.tel::after,.cj-b::after{content:"";position:absolute;inset:-6px -2px}
 
 /* Tabbar polish */
 .tabbar{border-top:.5px solid var(--ring)}
@@ -1383,7 +1383,7 @@ function wCard(w,next,past){
  if(w.to)kv.push([w.type==="park"?"Transfer":"An",esc(w.to)]);
  if(a)kv.push(["Chinesisch",`<span class="cn">${esc(a.cnn)}</span>`]);
  if(w.car||w.seat)kv.push(["Platz",[w.car?"Wagen "+esc(w.car):"",w.seat?"Sitz "+esc(w.seat):""].filter(Boolean).join(" · ")]);
- if(w.code)kv.push(["Buchung",`<button type="button" class="code-tap" data-a="copy" data-t="${esc(w.code)}">${esc(w.code)} ${IC.copy()}</button>`]);
+ kv.push(["Eigener Code",w.code?`<button type="button" class="code-tap" data-a="copy" data-t="${esc(w.code)}">${esc(w.code)} ${IC.copy()}</button>`:`<button type="button" class="code-add" data-a="walCode" data-id="${w.id}">${IC.plus()} Eintragen</button>`]);
  if(w.tel)kv.push(["Telefon",`<a class="tel" style="font-size:15px" href="tel:${esc(w.tel.replace(/\s/g,""))}">${esc(w.tel)}</a>`]);
  const imgs=(IMG[w.id]||[]).length;
  return `<article class="wc ${c}${next?" next":""}${past?" past":""}" id="w-${w.id}">
@@ -1406,7 +1406,7 @@ function renderWallet(){
  if(!up.length)h+=`<div class="empty-card"><b>Keine anstehenden Buchungen</b><span>Vergangene Buchungen findest du weiter unten.</span></div>`;
  h+=`<button class="btn ghost" data-a="walAdd">${IC.plus()} Buchung oder Ticket hinzufügen</button>`;
  if(past.length)h+=`<details class="more"><summary><span>Vergangen · ${past.length}</span><span class="chev">${IC.chev()}</span></summary><div class="inner stack">${past.map(w=>wCard(w,false,true)).join("")}</div></details>`;
- h+=`<p class="hint">Tickets als Foto oder Screenshot hinzufügen (z. B. den QR-Code aus 12306). Bilder bleiben nur auf diesem Gerät.</p>`;
+ h+=`<p class="hint">Tickets als Foto oder Screenshot hinzufügen (z. B. den QR-Code aus 12306). Bilder und eigene Buchungscodes bleiben nur auf diesem Gerät.</p>`;
  $("#v-wallet").innerHTML=h;
 }
 
@@ -1816,6 +1816,7 @@ const A={
  walShow:a=>{const w=wGet(a.dataset.id);if(w)walView(w,+(a.dataset.k||0))},
  walEdit:a=>{const w=wGet(a.dataset.id);if(w)walEditSheet(w)},
  walAdd:()=>walEditSheet(null),
+ walCode:a=>{const w=wGet(a.dataset.id);if(!w)return;sheet("Buchungscode","walcode",`<input type="hidden" name="id" value="${esc(w.id)}">`+fld("f-wc",esc(w.t),`<input class="in" id="f-wc" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="z. B. QX7K2M" value="${esc(w.code||"")}" style="font:600 22px var(--num);letter-spacing:.04em">`)+`<p class="hint" style="margin:0 4px 12px">Bleibt nur auf diesem Gerät gespeichert. Der Code wird nicht übertragen, auch nicht an den Reiseveranstalter.</p>`);setTimeout(()=>{const f=$("#f-wc");f&&f.focus()},80)},
  walDel:a=>twoTap(a,"Wirklich löschen?",async()=>{const id=a.dataset.id;store.set("walC",G.walC().filter(x=>x.id!==id));for(const r of IMG[id]||[])await IDB.del(r.id);delete IMG[id];closeSheet();refresh();toast("Gelöscht")}),
  imgDel:async a=>{await IDB.del(a.dataset.id);IMG[a.dataset.w]=(IMG[a.dataset.w]||[]).filter(r=>r.id!==a.dataset.id);const th=$("#thumbs");if(th)th.innerHTML=thumbsHTML(a.dataset.w);refresh();toast("Bild gelöscht")},
  /* Adressen */
@@ -1896,6 +1897,7 @@ const F={
  addrTel:fd=>{const o=G.addrO();o[fd.id]={...(o[fd.id]||{}),tel:(fd.tel||"").trim()};store.set("addrO",o);closeSheet();refresh();toast("Gesichert")},
  addr:fd=>{const c=G.addrC();const rec={id:fd.id||"a"+uid(),de:fd.de.trim(),cnn:fd.cnn.trim(),cn:(fd.cn||"").trim(),tel:(fd.tel||"").trim(),city:fd.city};
   const i=c.findIndex(x=>x.id===rec.id);if(i>=0)c[i]=rec;else c.push(rec);store.set("addrC",c);closeSheet();refresh();toast("Adresse gesichert")},
+ walcode:fd=>{const id=fd.id,code=(fd.code||"").trim();if(WALLET.find(b=>b.id===id)){const o=G.wal();o[id]={...(o[id]||{}),code};store.set("wal",o)}else{const c=G.walC();const i=c.findIndex(x=>x.id===id);if(i>=0){c[i]={...c[i],code};store.set("walC",c)}}closeSheet();refresh();toast(code?"Code gesichert, nur auf diesem Gerät":"Code entfernt")},
  wal:fd=>{
   const keys=["st","d","out","time","end","no","from","to","car","seat","code","note"];const rec={};
   keys.forEach(k=>{if(k in fd)rec[k]=(fd[k]||"").trim()});
