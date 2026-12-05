@@ -1413,7 +1413,7 @@ function renderWallet(){
 /* ================= ADRESSEN ================= */
 function renderAddr(){
  const t=today(),tc=cityOf(t);if(!S.acity)S.acity=(tc&&GEO[tc])?tc:"all";
- const opts=[["all","Alle"],["pek","Peking"],["xian","Xi'an"],["cd","Chengdu"],["cq","Chongqing"]];
+ const opts=[["all","Alle"],...Object.keys(GEO).map(k=>[k,CITY[k].n])];
  let h=`<header class="lt hdr"><div><p class="eyebrow">Für Fahrer & Apple Maps</p><h1>Adressen</h1></div><button class="sos" data-a="sos">SOS</button></header>
  <div class="seg" role="group" aria-label="Stadt">${opts.map(([k,nm])=>`<button data-a="aseg" data-k="${k}" aria-pressed="${S.acity===k}">${nm}</button>`).join("")}</div>
  <label class="search">${IC.search()}<input id="aq" type="search" placeholder="Suchen …" value="${esc(S.aq)}" autocomplete="off" aria-label="Adressen suchen"></label>
@@ -1473,7 +1473,7 @@ function walView(w,idx=0){
 }
 function sosView(s){
  let extra="";
- if(s.ctx==="hotel"||s.ctx==="taxi"){const ho=hotelTonight(today())||aGet(HOTEL_OF[cityOf(today())]||"h-pek");if(ho)extra=`<p class="big-cn" style="font-size:clamp(28px,8.5vw,52px)">${esc(ho.cnn)}</p><p class="big-s" style="font-family:var(--cn);font-size:20px;color:#121110">${esc(ho.cn)}</p>`}
+ if(s.ctx==="hotel"||s.ctx==="taxi"){const ho=hotelTonight(today())||aGet(HOTEL_OF[cityOf(today())]||Object.values(HOTEL_OF)[0]);if(ho)extra=`<p class="big-cn" style="font-size:clamp(28px,8.5vw,52px)">${esc(ho.cnn)}</p><p class="big-s" style="font-family:var(--cn);font-size:20px;color:#121110">${esc(ho.cn)}</p>`}
  if(s.ctx==="train"){const w=nextOf("train");if(w)extra=`<p class="big-s" style="color:#121110;font-size:20px">${esc(w.no||"")} ${esc(w.from)} · ${fmtShort(w.d)} ${esc(w.time||"")}</p>`}
  if(s.ctx==="flight"){const w=nextOf("flight");if(w){const a=aGet(w.fromA||(w.id==="flug3"?"pek-t3":""));extra=a?`<p class="big-cn" style="font-size:clamp(28px,8.5vw,52px)">${esc(a.cnn)}</p><p class="big-s" style="font-family:var(--cn);font-size:20px;color:#121110">${esc(a.cn)}</p>`:`<p class="big-s" style="color:#121110;font-size:20px">${esc(w.no)} · ${esc(w.from)}</p>`}}
  bigOpen(`<p class="big-de">${esc(s.t)}</p><p class="big-cn">${esc(s.cn)}</p>${extra}<p class="big-p" style="font-size:20px">${NOCN}</p>${s.id==="notfall"?`<p class="big-tel"><a class="big-tel" href="tel:110">Polizei 110</a> · <a class="big-tel" href="tel:120">Rettung 120</a></p>`:""}${s.ctx==="taxi"?`<button class="btn" data-a="closeBigTo" data-tab="addr" style="align-self:flex-start;min-height:52px">Andere Adresse wählen</button>`:""}`);
@@ -1656,7 +1656,7 @@ function renderMoney(v){
 }
 /* Essen */
 function renderFood(v){
- const opts=[["all","Alle"],["pek","Peking"],["xian","Xi'an"],["cd","Chengdu"],["cq","Chongqing"]];
+ const opts=[["all","Alle"],...Object.keys(GEO).map(k=>[k,CITY[k].n])];
  v.innerHTML=subHead("food","Wunschliste & Streetfood")+
  `<div class="seg" role="group" aria-label="Stadt">${opts.map(([k,n])=>`<button data-a="seg" data-k="${k}" aria-pressed="${S.food===k}">${n}</button>`).join("")}</div>
  <label class="search">${IC.search()}<input id="foodq" type="search" placeholder="Gericht, Lokal, Straße …" value="${esc(S.fq)}" autocomplete="off" aria-label="Suchen"></label>
@@ -1695,7 +1695,9 @@ function renderBackup(v){
   ${row(!!sw,sw?"Offline-Speicher aktiv":"Offline-Speicher nicht aktiv",sw?"Die App startet auch ohne Internet.":"In dieser Ansicht nicht möglich. Über die eigene Datei bzw. das Home-Bildschirm-Symbol öffnen und einmal online laden.")}
   ${row(store.ok,store.ok?"Eigene Einträge werden gespeichert":"Speichern nicht möglich",store.ok?"":"Privater Modus oder gesperrte Website-Daten.")}
   ${row(true,"Live-Daten (optional)",L.ts?`Kurs & Wetter vom ${new Date(L.ts).toLocaleString("de-DE",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})}`:"Noch nicht geladen, ohne Netz gelten die gespeicherten Werte.")}</ul>
- <button class="btn quiet" data-a="liveNow">Live-Daten jetzt laden</button>
+ <button class="btn quiet" data-a="liveNow">Kurs & Wetter jetzt laden</button>
+ <button class="btn quiet" data-a="liveAuto" aria-pressed="${store.get("liveAuto",false)}">Automatisch laden: ${store.get("liveAuto",false)?"an":"aus"}</button>
+ <p class="hint" style="margin:0 4px">Nur wenn Sie laden: Der Kurs kommt von frankfurter.app, das Wetter von open-meteo.com. Diese Dienste erhalten dabei Ihre IP-Adresse. Ohne Laden gelten feste Richtwerte.</p>
  <h2 class="sec-h">Sicherung</h2>
  <p class="hint" style="margin:0 4px">Häkchen, Notizen, Buchungsdaten und Ausgaben liegen nur auf diesem iPhone. Kopiere den Text ab und zu in eine Notiz.${nImg?` Die ${nImg} Ticketbilder sind nicht enthalten, die Originale hast du in 12306 bzw. deinen Fotos.`:""}</p>
  <div class="fld"><label for="exp">Sicherung</label><textarea class="in" id="exp" readonly>${esc(json)}</textarea></div>
@@ -1829,7 +1831,7 @@ const A={
  addrEdit:a=>{const x=aGet(a.dataset.id);if(!x)return;
   if(x.own)sheet("Adresse bearbeiten","addr",`<input type="hidden" name="id" value="${x.id}">`+addrFields(x));
   else sheet("Telefon","addrTel",`<input type="hidden" name="id" value="${x.id}">`+fld("f-at",esc(x.de),inp("f-at","tel",x.tel,'type="tel" placeholder="+86 …"')))},
- addrAdd:()=>sheet("Eigene Adresse","addr",`<input type="hidden" name="id" value="">`+addrFields({city:S.acity&&S.acity!=="all"?S.acity:(cityOf(today())||"pek")})),
+ addrAdd:()=>sheet("Eigene Adresse","addr",`<input type="hidden" name="id" value="">`+addrFields({city:S.acity&&S.acity!=="all"?S.acity:(cityOf(today())||Object.keys(GEO)[0])})),
  addrDel:a=>twoTap(a,"Wirklich löschen?",()=>{store.set("addrC",G.addrC().filter(x=>x.id!==a.dataset.id));closeSheet();refresh()}),
  /* SOS & Großansichten */
  bigText:a=>bigOpen(`<p class="big-p">请带我去这个地址</p><p class="big-cn">${esc(a.dataset.cn)}</p><p class="big-s">${esc(a.dataset.l||"")}</p>`),
@@ -1844,7 +1846,7 @@ const A={
  /* Essen */
  seg:a=>{S.food=a.dataset.k;document.querySelectorAll("#v-mehr .seg [data-k]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===S.food));fillFood()},
  tried:a=>{const t=G.tried();t[a.dataset.id]=!t[a.dataset.id];store.set("tried",t);a.setAttribute("aria-checked",!!t[a.dataset.id])},
- addFood:()=>sheet("Neuer Tipp","food",fld("f-fc","Stadt",`<select class="in" id="f-fc" name="city">${["pek","xian","cd","cq"].map(k=>`<option value="${k}" ${S.food===k?"selected":""}>${CITY[k].n}</option>`).join("")}</select>`)+fld("f-fa","Gericht oder Lokal",`<input class="in" id="f-fa" name="a" required autocomplete="off">`)+fld("f-fb","Notiz / Adresse",`<input class="in" id="f-fb" name="b" autocomplete="off">`)),
+ addFood:()=>sheet("Neuer Tipp","food",fld("f-fc","Stadt",`<select class="in" id="f-fc" name="city">${Object.keys(GEO).map(k=>`<option value="${k}" ${S.food===k?"selected":""}>${CITY[k].n}</option>`).join("")}</select>`)+fld("f-fa","Gericht oder Lokal",`<input class="in" id="f-fa" name="a" required autocomplete="off">`)+fld("f-fb","Notiz / Adresse",`<input class="in" id="f-fb" name="b" autocomplete="off">`)),
  delFood:(a,e)=>{e.stopPropagation();store.set("foodC",G.foodC().filter(x=>x.id!==a.dataset.id));fillFood()},
  /* Geld */
  addExp:()=>{const t=today();
@@ -1868,6 +1870,7 @@ const A={
  hgPhr:a=>{S.hgPhr=a.dataset.id;fillHaggle()},
  hgShow:()=>{const p=HAGGLE_PHR.find(x=>x.id===S.hgPhr)||HAGGLE_PHR[0];const showNum=S.hgPhr!=="walk";bigOpen(`${showNum?`<p class="big-price">${S.hgBid} 元</p>`:""}<p class="big-cn">${esc(p.cn)}</p><p class="big-s">${esc(p.de)}${showNum?` (${fmtEUR(S.hgBid/G.rate())})`:""}</p>`)},
  /* Daten */
+ liveAuto:()=>{const on=!store.get("liveAuto",false);store.set("liveAuto",on);toast(on?"Kurs & Wetter laden automatisch":"Automatisches Laden aus");refresh();if(on)LIVE.run().then(ok=>{if(ok)refresh()})},
  liveNow:async()=>{if(!navigator.onLine){toast("Offline, es gelten die gespeicherten Werte");return}toast("Lade …");const ok=await LIVE.run(true);toast(ok?"Live-Daten aktualisiert":"Nicht erreichbar, gespeicherte Werte bleiben");refresh()},
  toggleOpt:()=>{S.hideOpt=!S.hideOpt;renderPlan()},
  theme:a=>{store.set("theme",a.dataset.k);applyTheme(a.dataset.k);renderMehr()},
@@ -1882,7 +1885,7 @@ const A={
  closeSheet:()=>closeSheet()
 };
 function addrFields(x){return fld("f-ad","Name (Deutsch)",inp("f-ad","de",x.de,"required"))+fld("f-ac","Name (Chinesisch)",inp("f-ac","cnn",x.cnn,'required lang="zh"'))+fld("f-aa","Adresse (Chinesisch)",inp("f-aa","cn",x.cn,'lang="zh"'))+fld("f-at","Telefon",inp("f-at","tel",x.tel,'type="tel"'))+
- fld("f-ay","Stadt",`<select class="in" id="f-ay" name="city">${["pek","xian","cd","cq"].map(k=>`<option value="${k}" ${x.city===k?"selected":""}>${CITY[k].n}</option>`).join("")}</select>`)}
+ fld("f-ay","Stadt",`<select class="in" id="f-ay" name="city">${Object.keys(GEO).map(k=>`<option value="${k}" ${x.city===k?"selected":""}>${CITY[k].n}</option>`).join("")}</select>`)}
 const F={
  item:fd=>{const it=G.items();(it[fd.d]=it[fd.d]||[]).push({id:uid(),t:fd.t||"",a:fd.a.trim(),b:(fd.b||"").trim()});store.set("items",it);closeSheet();refresh();toast(fd.t?"Eintrag gesichert":"Notiz gesichert")},
  pack:(fd,f)=>{const t=(fd.t||"").trim();if(!t)return;const c=G.packC();c.push({id:"c"+uid(),cat:f.dataset.cat,t});store.set("packC",c);renderPrep();const n=$("#add-"+f.dataset.cat);if(n)n.focus()},
@@ -1943,6 +1946,7 @@ window.addEventListener("offline",()=>{toast("Offline, alle Daten bleiben verfü
 /* ================= Optionale Live-Daten (niemals Voraussetzung) ================= */
 const LIVE={busy:false,
  async run(force){
+  if(!force&&!store.get("liveAuto",false))return false;
   if(this.busy||!navigator.onLine)return false;const L=G.live();if(!force&&L.ts&&Date.now()-L.ts<3*36e5)return false;
   this.busy=true;const out={...L};let got=false;
   const get=async u=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(u,{signal:c.signal});return r.ok?await r.json():null}catch(e){return null}finally{clearTimeout(t)}};
